@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Kelulusan Mahasiswa</title>
+</head>
+<body>
+
+    <h2>Input Nilai Mahasiswa</h2>
+    
+    <div>
+        <label for="nama">Nama Mahasiswa:</label><br>
+        <input type="text" id="nama" placeholder="Masukkan nama">
+    </div>
+    <br>
+
+    <div>
+        <label for="nilai">Nilai (0 - 100):</label><br>
+        <input type="number" id="nilai" placeholder="Masukkan nilai">
+    </div>
+    <br>
+
+    <button id="btnProses">Proses Nilai</button>
+
+    <!-- Area pesan error validasi -->
+    <p id="pesanError"></p>
+
+    <!-- Area untuk menampilkan hasil -->
+    <div id="boxHasil" hidden>
+        <hr>
+        <h3>Hasil Kelulusan</h3>
+        <p>Nama: <span id="outNama"></span></p>
+        <p>Nilai: <span id="outNilai"></span></p>
+        <p>Status: <span id="outStatus"></span></p>
+    </div>
+
+    <script>
+        // 2a. Function yang menerima parameter dan mengembalikan nilai (return)
+        function tentukanStatus(nilai) {
+            // 2e. Status "Lulus" minimal 60, "Tidak Lulus" di bawah 60
+            if (nilai >= 60) {
+                return "Lulus";
+            } else {
+                return "Tidak Lulus";
+            }
+        }
+
+        // 2b. Menggunakan getElementById() untuk membaca elemen
+        const btnProses = document.getElementById("btnProses");
+
+        // 2c. Menggunakan addEventListener("click", ...) untuk tombol Proses Nilai
+        btnProses.addEventListener("click", function() {
+            const inputNama = document.getElementById("nama").value.trim();
+            const inputNilai = document.getElementById("nilai").value.trim();
+            const pesanError = document.getElementById("pesanError");
+            const boxHasil = document.getElementById("boxHasil");
+
+            // Reset tampilan error dan sembunyikan hasil sebelumnya
+            pesanError.textContent = "";
+            boxHasil.hidden = true;
+
+            // 2d. Validasi input
+            if (inputNama === "") {
+                pesanError.textContent = "Error: Nama mahasiswa tidak boleh kosong!";
+                return;
+            }
+
+            if (inputNilai === "") {
+                pesanError.textContent = "Error: Nilai wajib diisi!";
+                return;
+            }
+
+            const nilaiAngka = Number(inputNilai);
+            if (isNaN(nilaiAngka) || nilaiAngka < 0 || nilaiAngka > 100) {
+                pesanError.textContent = "Error: Nilai harus berada pada rentang 0–100!";
+                return;
+            }
+
+            // Memanggil function untuk mendapatkan status
+            const statusKelulusan = tentukanStatus(nilaiAngka);
+
+            // 2b & 2f. Menampilkan hasil pada halaman HTML menggunakan textContent
+            document.getElementById("outNama").textContent = inputNama;
+            document.getElementById("outNilai").textContent = nilaiAngka;
+            document.getElementById("outStatus").textContent = statusKelulusan;
+
+            // Tampilkan kotak hasil
+            boxHasil.hidden = false;
+        });
+    </script>
+
+</body>
+</html>
